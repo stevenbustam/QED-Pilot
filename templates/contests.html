@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ current_folder.name }} - QED Pilot</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header">
+      <a href="/" class="site-title">QED Pilot</a>
+      <div class="site-description">
+        A classic butler that delivers only mathterpieces
+      </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/contests" class="active">Contests</a></li>
+        <li><a href="/#forum-thread">Practice</a></li>
+        <li><a href="/#tables-forms">Materials</a></li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+      <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <h2>Explore QED Pilot</h2>
+          <ul>
+            <li><a href="/contests">Contest Collection</a></li>
+            <li><a href="/practice-problems.html">Practice Problems</a></li>
+            <li><a href="/study-materials.html">Study Materials</a></li>
+          </ul>
+
+          <h3>Topics</h3>
+          <ul>
+            <li><a href="#">Algebra</a></li>
+            <li><a href="#">Geometry</a></li>
+            <li><a href="#">Number Theory</a></li>
+            <li><a href="#">Combinatorics</a></li>
+          </ul>
+
+          <h3>Statistics</h3>
+          <ul>
+            <li>Articles: 42,819</li>
+            <li>Active Members: 1,204</li>
+            <li>Posts: 841,209</li>
+          </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+          <div class="breadcrumbs">
+            {% for crumb in breadcrumbs %} {% if not loop.last %}
+            <a
+              href="{{ '/contests/' + crumb.path if crumb.path else '/contests' }}"
+              >{{ crumb.name }}</a
+            >
+            &rsaquo; {% else %}
+            <span>{{ crumb.name }}</span>
+            {% endif %} {% endfor %}
+          </div>
+
+          <h1>{{ current_folder.name }}</h1>
+          {% if current_folder.description %}
+          <p class="meta">{{ current_folder.description }}</p>
+          {% endif %} {% if not is_root %}
+          <p>
+            <a
+              href="{{ '/contests/' + parent_path if parent_path else '/contests' }}"
+              class="button"
+            >
+              &larr; Back to Parent Folder
+            </a>
+          </p>
+          {% endif %}
+
+          <div class="directory-grid">
+            {% for item in items %}
+            <div class="card directory-card">
+              {% if item.flag == "sg" %}
+              <span class="directory-card-flag" title="Singapore">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="12" fill="#EF3340" />
+                  <rect y="12" width="24" height="12" fill="#FFFFFF" />
+                  <circle cx="8" cy="6" r="3.5" fill="#FFFFFF" />
+                  <circle cx="9.2" cy="6" r="2.8" fill="#EF3340" />
+                </svg>
+              </span>
+              {% elif item.flag == "id" %}
+              <span class="directory-card-flag" title="Indonesia">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="12" fill="#CE1126" />
+                  <rect y="12" width="24" height="12" fill="#FFFFFF" />
+                </svg>
+              </span>
+              {% endif %}
+              <div>
+                <div class="directory-card-title">
+                  {% if item.type == "folder" %}
+                  <a href="/contests/{{ item.path }}"
+                    >&#128193; {{ item.name }}</a
+                  >
+                  {% else %}
+                  <span>&#128196; {{ item.name }}</span>
+                  {% endif %}
+                </div>
+                {% if item.description %}
+                <div class="forum-description">{{ item.description }}</div>
+                {% endif %} {% if item.preview %}
+                <ul class="directory-card-preview">
+                  {% for sub in item.preview[:4] %}
+                  <li>
+                    {% if sub.type == "folder" %}
+                    <a href="/contests/{{ sub.path }}"
+                      >&#128193; {{ sub.name }}</a
+                    >
+                    {% else %}
+                    <span>&#128196; {{ sub.name }}</span>
+                    {% endif %}
+                  </li>
+                  {% endfor %} {% if item.preview|length > 4 %}
+                  <li class="meta">+ {{ item.preview|length - 4 }} more...</li>
+                  {% endif %}
+                </ul>
+                {% endif %}
+              </div>
+              <div class="directory-card-meta">
+                <span>{{ item.meta }}</span>
+                <span>{{ item.updated }}</span>
+              </div>
+            </div>
+            {% else %}
+            <div class="card">
+              <div class="meta">This folder is empty.</div>
+            </div>
+            {% endfor %}
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
