@@ -1,0 +1,6 @@
+.auth-wrap { max-width: 520px; margin: 40px auto; }
+.auth-wrap nav { margin: 16px 0; }
+.auth-wrap form label { margin-top: 12px; }
+.auth-wrap input[type="password"] { width: 100%; }
+.auth-wrap form button { margin-top: 18px; }
+.auth-error { border: 1px solid var(--border-dark); padding: 8px 12px; }
